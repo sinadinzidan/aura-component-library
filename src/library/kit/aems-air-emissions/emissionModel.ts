@@ -365,7 +365,8 @@ export function hoursToDeadline(event: Pick<EmissionEvent, 'start'>): number {
 
 // ───────────────────────────── Dispersion ─────────────────────────────
 
-const PLUME_LENGTH: Record<Stability, number> = { A: 320, B: 420, C: 560, D: 760, E: 980, F: 1180 };
+/** Distance to the drawn edge of a plume in a 4 m/s wind from a 40 m stack, metres. */
+const PLUME_LENGTH: Record<Stability, number> = { A: 200, B: 260, C: 340, D: 460, E: 600, F: 720 };
 const PLUME_SPREAD: Record<Stability, number> = { A: 26, B: 21, C: 16, D: 12, E: 8, F: 6 };
 /** Spread of the hourly mean plume with distance: σ = coefficient × distance^0.9 (y) or ^0.85 (z). */
 const SIGMA: Record<Stability, { y: number; z: number }> = { A: { y: 0.44, z: 0.4 }, B: { y: 0.32, z: 0.3 }, C: { y: 0.22, z: 0.2 }, D: { y: 0.16, z: 0.14 }, E: { y: 0.12, z: 0.08 }, F: { y: 0.08, z: 0.05 } };

@@ -458,6 +458,7 @@ export const MANIFEST: readonly ManifestArea[] = [
           { id: 'shift-handover', title: 'Shift handover', blurb: 'What the next shift must know. Theme: Amber shift.' },
           { id: 'wall-board', title: 'Wall board', blurb: 'Read from across the room. Theme: Wall display.' },
           { id: 'field-operator', title: 'Field operator', blurb: 'Rounds and tasks on a tablet. Theme: Field.' },
+          { id: 'aems-air-emissions', title: 'AEMS air emission monitoring', blurb: 'Stacks, plumes, permit limits and exceedances on a plot plan. Look: blueprint.' },
         ],
       },
       {

@@ -88,7 +88,7 @@ export function LimitTrend({ label, values, labels, unit, limit = null, limitLab
           ))}
           {limit !== null ? (
             <span className="absolute inset-x-0 border-t-2 border-dashed border-(--kit-line-critical)" style={{ bottom: `${(limit / max) * 100}%` }}>
-              <span className="absolute right-0 bottom-0.5 bg-(--kit-halo) px-1 text-xs font-medium text-(--kit-text) tabular-nums">
+              <span className="absolute bottom-0.5 left-1 bg-(--kit-halo) px-1 text-xs font-medium text-(--kit-text) tabular-nums">
                 {limitLabel} {formatNumber(limit, tickDecimals)}
               </span>
             </span>

@@ -4,7 +4,8 @@ import type { ReactNode } from 'react';
 
 import { cx, toneLine, type StatusTone } from '../tones';
 
-export type PlumeIntensity = 'none' | 'trace' | 'low' | 'moderate' | 'high';
+import { PLUME_WORDS, compassSector, type PlumeIntensity } from './compass';
+
 
 /** A process area on the plan: a rectangle from its south-west corner, or a round tank. */
 export type PlanArea = { id: string; label?: string; x: number; y: number; width?: number; height?: number; radius?: number };
@@ -82,8 +83,6 @@ const STATE_ICON: Record<StatusTone, ReactNode> = {
   neutral: <IconCircleMinus />,
 };
 
-export const PLUME_WORDS: Record<Exclude<PlumeIntensity, 'none'>, string> = { trace: 'Trace', low: 'Low', moderate: 'Moderate', high: 'High' };
-
 /** The hatch of one plume intensity: more ink per area the more is released. */
 function PlumePattern({ id, intensity, color }: { id: string; intensity: PlumeIntensity; color: string }) {
   if (intensity === 'trace') {
@@ -132,13 +131,6 @@ const CHIP_SHIFT: Record<NonNullable<PlanPoint['side']>, string> = {
   top: 'translate(-50%, calc(-100% - 12px))',
   bottom: 'translate(-50%, 12px)',
 };
-
-const SECTORS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'] as const;
-
-/** The compass sector a bearing falls in: 251° is "W". */
-export function compassSector(bearing: number): string {
-  return SECTORS[Math.round((((bearing % 360) + 360) % 360) / 45) % 8];
-}
 
 /**
  * A site plot plan as a drawing: process areas, fence and shore, every emission point with a
@@ -190,7 +182,7 @@ export function PlotPlan({ label, width, height, scale, origin, areas = [], line
             <g key={area.id}>
               <rect x={px(area.x)} y={py(area.y + (area.height ?? 0))} width={(area.width ?? 0) * scale} height={(area.height ?? 0) * scale} fill="var(--kit-ink)" fillOpacity={0.035} stroke="var(--kit-ink)" strokeOpacity={0.55} />
               {area.label ? (
-                <text x={px(area.x) + 6} y={py(area.y + (area.height ?? 0)) + 15} fontSize={12} fill="var(--kit-text-3)">
+                <text x={px(area.x) + 6} y={py(area.y) - 6} fontSize={12} fill="var(--kit-text-3)">
                   {area.label}
                 </text>
               ) : null}
