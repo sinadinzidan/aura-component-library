@@ -1,5 +1,5 @@
 /**
- * The model behind the AEMS microgrid screen: one day of a site microgrid, hour by hour.
+ * The model behind the energy management system screen: one day of a site microgrid, hour by hour.
  *
  * Everything here is pure. `solveHour` balances one hour, `simulateDay` carries the battery's
  * state of charge through 24 hours, `planFor` searches for a better dispatch, `createEnergyReducer`
